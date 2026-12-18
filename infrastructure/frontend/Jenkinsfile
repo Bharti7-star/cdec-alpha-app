@@ -23,7 +23,7 @@ pipeline {
             steps {
                 withCredentials([[
                     $class: 'AmazonWebServicesCredentialsBinding',
-                    credentialsId: 'frontend-id',
+                    credentialsId: 'aws-frontend-terraform',
                     accessKeyVariable: 'AWS_ACCESS_KEY_ID',
                     secretKeyVariable: 'AWS_SECRET_ACCESS_KEY'
                 ]]) {
@@ -46,7 +46,7 @@ pipeline {
             steps {
                 withCredentials([[
                     $class: 'AmazonWebServicesCredentialsBinding',
-                    credentialsId: 'frontend-id',
+                    credentialsId: 'aws-frontend-terraform',
                     accessKeyVariable: 'AWS_ACCESS_KEY_ID',
                     secretKeyVariable: 'AWS_SECRET_ACCESS_KEY'
                 ]]) {
@@ -57,40 +57,19 @@ pipeline {
             }
         }
 
-        stage('Terraform Destroy') {
-    when {
-        expression {
-            params.DESTROY == true
-        }
-    }
-
-    steps {
-        dir('infrastructure/frontend') {
-            withCredentials([
-                string(
-                    credentialsId: 'frontend-id',
-                    variable: 'AWS_ACCESS_KEY_ID'
-                ),
-                string(
-                    credentialsId: 'frontend-id',
-                    variable: 'AWS_SECRET_ACCESS_KEY'
-                )
-            ]) {
-                sh '''
-                    terraform init
-                    terraform plan -destroy -out=destroy.tfplan
-                    terraform apply destroy.tfplan
-                '''
+        stage('Terraform Apply') {
+            steps {
+                withCredentials([[
+                    $class: 'AmazonWebServicesCredentialsBinding',
+                    credentialsId: 'aws-frontend-terraform',
+                    accessKeyVariable: 'AWS_ACCESS_KEY_ID',
+                    secretKeyVariable: 'AWS_SECRET_ACCESS_KEY'
+                ]]) {
+                    dir(env.TF_DIR) {
+                        sh 'terraform apply -input=false -auto-approve -var-file=terraform.tfvars'
+                    }
+                }
             }
         }
     }
 }
-    }
-}
-    
-    
-    
-    
-    
-    
-
