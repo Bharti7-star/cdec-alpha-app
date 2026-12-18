@@ -6,9 +6,9 @@
 
 terraform {
   backend "s3" {
-    bucket = "cdec-alpha-terraform-state-pb0608"
+    bucket = "niya-123-new"
     key    = "backend/terraform.tfstate"
-    region = "us-east-1"
+    region = "ap-southeast-2"
     #profile = "terraform-sessions"
 
   }
