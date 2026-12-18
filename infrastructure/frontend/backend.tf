@@ -6,7 +6,7 @@
 
 terraform {
   backend "s3" {
-    bucket  = "jaysu-123-new"
+    bucket  = "niya-123-new"
     key     = "frontend/terraform.tfstate"
     region  = "ap-southeast-2"
     encrypt = true
