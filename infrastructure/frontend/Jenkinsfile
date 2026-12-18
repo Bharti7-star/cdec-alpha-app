@@ -71,5 +71,41 @@ pipeline {
                 }
             }
         }
+        
+stage('Terraform Destroy') {
+    when {
+        expression {
+            params.DESTROY == true
+        }
+    }
+
+    steps {
+        dir('infrastructure/frontend') {
+            withCredentials([
+                string(
+                    credentialsId: 'frontend-id',
+                    variable: 'AWS_ACCESS_KEY_ID'
+                ),
+                string(
+                    credentialsId: 'frontend-id',
+                    variable: 'AWS_SECRET_ACCESS_KEY'
+                )
+            ]) {
+                sh '''
+                    terraform init
+                    terraform plan -destroy -out=destroy.tfplan
+                    terraform apply destroy.tfplan
+                '''
+            }
+        }
     }
 }
+    }
+}
+    
+    
+    
+    
+    
+    
+
