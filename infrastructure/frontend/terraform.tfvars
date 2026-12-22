@@ -2,9 +2,9 @@
 
 aws_region  = "ap-southeast-2"
 environment = "dev"
-application = "niya-123-new"
+application = "ecs-123"
 
-acm_certificate_arn = "arn:aws:acm:ap-southeast-2:575413150713:certificate/f0730a5b-4f1d-4cff-a0cc-b591c93cc301"
+acm_certificate_arn = "arn:aws:acm:ap-southeast-2:575413150713:certificate/cceb7f24-3062-4380-bba4-9f14724f0a67"
 
 # Use a domain you own — example.com is reserved by AWS and will fail
 dns_zone_name   = "prajapati.com"
