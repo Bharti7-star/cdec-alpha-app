@@ -14,41 +14,37 @@ pipeline {
     parameters {
         string(
             name: 'S3_BUCKET',
-            defaultValue: 'cdec-alpha-terraform-state-pb0608-dev-frontend', 
+            defaultValue: 'ecs-123-dev-frontend', 
             description: 'S3 bucket name for the frontend (e.g. cdec-frontend-dev-frontend)'
         )
-        string(
-            name: 'CLOUDFRONT_DISTRIBUTION_ID',
-            defaultValue: 'E3HUSWWX8EETWZ',
-            description: 'CloudFront distribution ID (e.g. E1234567890ABC)'
-        )
+       
         string(
             name: 'VITE_AUTH_API',
-            defaultValue: 'https://api.duffer.sbs/api/auth',
+            defaultValue: 'https://api.prajapati.cloud/api/auth',
             description: 'Auth API URL baked into the build'
         )
         string(
             name: 'VITE_COURSE_API',
-            defaultValue: 'https://api.duffer.sbs/api/courses',
+            defaultValue: 'https://api.prajapati.cloud/api/courses',
             description: 'Course API URL baked into the build'
         )
         string(
             name: 'VITE_ENROLL_API',
-            defaultValue: 'https://api.duffer.sbs/api/enroll',
+            defaultValue: 'https://api.prajapati.cloud/api/enroll',
             description: 'Enrollment API URL baked into the build'
         )
     }
 
     environment {
         APP_DIR = 'application/frontend'
-        AWS_DEFAULT_REGION = 'us-east-1'
+        AWS_DEFAULT_REGION = 'ap-southeast-2'
     }
 
     stages {
 
         stage('Checkout') {
             steps {
-                git url: 'https://github.com/Sourabhf4/cdec-alpha-app.git', branch: 'main'
+                git url: 'https://github.com/Bharti7-star/cdec-alpha-app.git', branch: 'main'
             }
         }
 
@@ -77,7 +73,7 @@ pipeline {
             steps {
                 withCredentials([[
                     $class: 'AmazonWebServicesCredentialsBinding',
-                    credentialsId: 'aws-frontend-terraform',
+                    credentialsId: 'ecs-id',
                     accessKeyVariable: 'AWS_ACCESS_KEY_ID',
                     secretKeyVariable: 'AWS_SECRET_ACCESS_KEY'
                 ]]) {
@@ -90,27 +86,7 @@ pipeline {
                 }
             }
         }
-
-        stage('Invalidate CloudFront') {
-            steps {
-                withCredentials([[
-                    $class: 'AmazonWebServicesCredentialsBinding',
-                    credentialsId: 'aws-frontend-terraform',
-                    accessKeyVariable: 'AWS_ACCESS_KEY_ID',
-                    secretKeyVariable: 'AWS_SECRET_ACCESS_KEY'
-                ]]) {
-                    sh """
-                        echo "Invalidating CloudFront distribution ${params.CLOUDFRONT_DISTRIBUTION_ID}"
-                        aws cloudfront create-invalidation \\
-                            --distribution-id ${params.CLOUDFRONT_DISTRIBUTION_ID} \\
-                            --paths "/*"
-                    """
-                }
-            }
-        }
-    }
-
-    post {
+ post {
         success {
             echo 'Frontend deployed successfully!'
         }
