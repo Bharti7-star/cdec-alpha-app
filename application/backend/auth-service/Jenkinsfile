@@ -27,7 +27,7 @@ pipeline {
 
         stage('Build Docker image') {
             agent {
-                label 'master'
+                label 'ecs2'
             }
             steps {
                 dir('application/backend/auth-service') {
@@ -41,7 +41,7 @@ pipeline {
 
         stage('Push to ECR') {
             agent {
-                label 'master'
+                label 'ecs2'
             }
             steps {
                 withCredentials([[
