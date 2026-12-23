@@ -1,3 +1,4 @@
+```groovy
 // Frontend deploy pipeline — build React app, upload to S3, invalidate CloudFront cache
 //
 // Jenkins setup:
@@ -14,20 +15,22 @@ pipeline {
     parameters {
         string(
             name: 'S3_BUCKET',
-            defaultValue: 'ecs-123-dev-frontend', 
+            defaultValue: 'ecs-123-dev-frontend',
             description: 'S3 bucket name for the frontend (e.g. cdec-frontend-dev-frontend)'
         )
-       
+
         string(
             name: 'VITE_AUTH_API',
             defaultValue: 'https://api.prajapati.cloud/api/auth',
             description: 'Auth API URL baked into the build'
         )
+
         string(
             name: 'VITE_COURSE_API',
             defaultValue: 'https://api.prajapati.cloud/api/courses',
             description: 'Course API URL baked into the build'
         )
+
         string(
             name: 'VITE_ENROLL_API',
             defaultValue: 'https://api.prajapati.cloud/api/enroll',
@@ -68,7 +71,8 @@ pipeline {
                 }
             }
         }
- stage('Deploy to S3') {
+
+        stage('Deploy to S3') {
             steps {
                 withCredentials([[
                     $class: 'AmazonWebServicesCredentialsBinding',
@@ -85,13 +89,16 @@ pipeline {
                 }
             }
         }
- post {
+    }
+
+    post {
         success {
             echo 'Frontend deployed successfully!'
         }
+
         failure {
             echo 'Frontend deployment failed. Check the stage logs above.'
         }
     }
- } 
 }
+```
