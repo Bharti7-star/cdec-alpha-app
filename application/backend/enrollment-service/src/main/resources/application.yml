@@ -6,7 +6,7 @@ spring:
     name: enrollment-service
   data:
     mongodb:
-      uri: ${MONGO_URI:mongodb+srv://mongodbuser:Redhat@123@alpha-db.4ecz6nk.mongodb.net/cb_auth?retryWrites=true&w=majority&appName=cdec-dev}
+      uri: ${MONGO_URI:mongodb+srv:/vermabharti447_db_user/:Admin123@cluster0.k1eap3a.mongodb.net/service-db
 
 jwt:
   secret: ${JWT_SECRET}
