@@ -1,4 +1,3 @@
-```groovy
 // Frontend deploy pipeline — build React app, upload to S3, invalidate CloudFront cache
 //
 // Jenkins setup:
@@ -101,4 +100,4 @@ pipeline {
         }
     }
 }
-```
+
