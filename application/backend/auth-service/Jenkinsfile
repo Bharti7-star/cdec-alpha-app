@@ -14,14 +14,14 @@ pipeline {
     
     environment {
         EKS_CLUSTER = 'cdec-eks-dev'
-        EKS_REGION = 'us-east-1'
+        EKS_REGION = 'ap-southeast-2'
     }
 
     stages {
 
         stage('Checkout') {
             steps {
-                git url: 'https://github.com/Sourabhf4/cdec-alpha-app.git', branch: 'main'
+                git url: 'https://github.com/Bharti7-star/cdec-alpha-app.git', branch: 'main'
             }
         }
 
@@ -46,14 +46,13 @@ pipeline {
             steps {
                 withCredentials([[
                     $class: 'AmazonWebServicesCredentialsBinding',
-                    credentialsId: 'aws-frontend-terraform',
+                    credentialsId: 'eccs-id',
                     accessKeyVariable: 'AWS_ACCESS_KEY_ID',
                     secretKeyVariable: 'AWS_SECRET_ACCESS_KEY'
                 ]]) {
                     sh '''
-                        export AWS_DEFAULT_REGION=us-east-1
-                        aws ecr get-login-password --region us-east-1 | \
-                            docker login --username AWS --password-stdin 205080701526.dkr.ecr.us-east-1.amazonaws.com
+                        export AWS_DEFAULT_REGION=ap-southeast-2
+                      aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stdin 575413150713.dkr.ecr.ap-southeast-2.amazonaws.com
                         docker push 205080701526.dkr.ecr.us-east-1.amazonaws.com/alpha/auth:latest
                     '''
                 }
@@ -64,7 +63,7 @@ pipeline {
             steps {
                 withCredentials([[
                     $class: 'AmazonWebServicesCredentialsBinding',
-                    credentialsId: 'aws-frontend-terraform',
+                    credentialsId: 'ecs-id',
                     accessKeyVariable: 'AWS_ACCESS_KEY_ID',
                     secretKeyVariable: 'AWS_SECRET_ACCESS_KEY'
                 ]]) {
