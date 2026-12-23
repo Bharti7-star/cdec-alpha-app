@@ -68,8 +68,7 @@ pipeline {
                 }
             }
         }
-
-        stage('Deploy to S3') {
+ stage('Deploy to S3') {
             steps {
                 withCredentials([[
                     $class: 'AmazonWebServicesCredentialsBinding',
@@ -94,5 +93,5 @@ pipeline {
             echo 'Frontend deployment failed. Check the stage logs above.'
         }
     }
-}
+ } 
 }
